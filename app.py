@@ -15,10 +15,15 @@ def run_python():
         text=True
     )
 
-    return jsonify({
-        "output": result.stdout,
-        "error": result.stderr
-    })
+    print(result.stdout)
+    print(result.stderr)
+
+    return {
+        "success": result.returncode == 0,
+        "stdout": result.stdout,
+        "stderr": result.stderr,
+        "returncode": result.returncode
+    }
 
 if __name__ == "__main__":
     app.run(debug=False)
